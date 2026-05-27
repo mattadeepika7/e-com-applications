@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .card {
+            width: 700px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .form-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            grid-column: span 2;
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 5px 8px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .update {
+            background: orange;
+            color: white;
+        }
+
+        .delete {
+            background: red;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>Product Dashboard</h2>
+
+    <!-- ADD PRODUCT -->
+    <form method="POST" action="/products/add_product/">
+        {% csrf_token %}
+
+        <div class="form-box">
+            <input type="text" name="p_name" placeholder="Name">
+            <input type="text" name="p_type" placeholder="Type">
+            <input type="text" name="price" placeholder="Price">
+            <input type="text" name="quantity" placeholder="Quantity">
+
+            <button type="submit">Add Product</button>
+        </div>
+    </form>
+    <form method="GET" class="search-box">
+    <input type="text" name="search" placeholder="Search product...">
+    <button type="submit">Search</button>
+</form>
+
+    <!-- TABLE -->
+    <table>
+        <tr>
+            <th>id</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for i in data %}
+        <tr>
+            <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.p_name }}</td>
+            <td>{{ i.p_type }}</td>
+            <td>{{ i.price }}</td>
+            <td>{{ i.quantity }}</td>
+            <td>
+                <a href="/products/update_product/{{ i.id }}/">
+                    <button class="btn update">Edit</button>
+                </a>
+
+                <a href="/products/delete_product/{{ i.id }}/">
+                    <button class="btn delete">Delete</button>
+                </a>
+               <a href="/products/add_to_cart/{{ i.id }}/">
+    <button style="background: green; color: white;">
+        Add to Cart
+    </button>
+</a>
+
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>
